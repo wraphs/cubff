@@ -1,0 +1,14 @@
+{
+  "num_runs": 50,
+  "max_epochs": 30000,
+  "lang": "bff_noheads",
+  "num_programs": 104448,
+  "mutation_prob": 262144,
+  "print_interval": 5000,
+  "checkpoint_interval": 5000,
+  "use_cuda": true,
+  "disable_output": false,
+  "timestamp": "2025-11-08T00:12:25.813940",
+  "base_dir": "experiments/30k_epochs_50runs",
+  "cuda_available": true
+}

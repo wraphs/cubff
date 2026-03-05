@@ -56,7 +56,9 @@ constexpr int kSingleTapeSize = 64;
 constexpr int kSelfrepThreshold = 5;
 
 struct SimulationParams {
-  size_t num_programs = 128 * 1024;
+  // Optimized for RTX 4060 Ti: 102K programs = 100% GPU occupancy with 256 threads/block
+  // 102K programs = 51K pairs = 204 blocks × 256 threads = 52224 threads (100% of 34 SMs × 1536 threads/SM)
+  size_t num_programs = 102 * 1024;  // 104448 programs (default was 128K)
   size_t seed = 0;
   uint32_t mutation_prob = 1 << 18;  // denominator 1<<30.
   std::optional<size_t> reset_interval = std::nullopt;

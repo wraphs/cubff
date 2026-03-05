@@ -345,7 +345,8 @@ template <typename Language>
 void Simulation<Language>::RunSimulation(
     const SimulationParams &params, std::optional<std::string> initial_program,
     std::function<bool(const SimulationState &)> callback) const {
-  constexpr size_t kNumThreads = 32;
+  // Optimized for RTX 4060 Ti: 256 threads per block for maximum occupancy
+  constexpr size_t kNumThreads = 256;
   size_t num_programs = params.num_programs;
 
   size_t reset_index = 1;

@@ -1,0 +1,41 @@
+# Configuração de terminações de linha para o projeto CuBFF
+
+# Scripts shell sempre com LF (Linux/Unix)
+*.sh text eol=lf
+
+# Arquivos de código sempre com LF
+*.cc text eol=lf
+*.h text eol=lf
+*.cu text eol=lf
+*.inc.h text eol=lf
+
+# Arquivos Python sempre com LF
+*.py text eol=lf
+
+# Arquivos de documentação com LF
+*.md text eol=lf
+*.txt text eol=lf
+
+# Makefiles sempre com LF (crítico!)
+Makefile text eol=lf
+*.mk text eol=lf
+
+# Arquivos de configuração com LF
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Arquivos Windows podem ter CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Arquivos binários (não alterar)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.so binary
+*.a binary
+*.o binary
+*.bin binary

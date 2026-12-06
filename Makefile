@@ -20,7 +20,7 @@ ifeq (${CUDA}, 1)
 CUDA_PATH := $(shell which nvcc | xargs realpath | xargs dirname | xargs dirname)
 # Optimized for RTX 4060 Ti (Ada Lovelace, compute capability 8.9)
 # Using sm_89 for best performance on Ada architecture
-FLAGS := ${COMMON_FLAGS} -arch sm_89 --compiler-options -Wall,-fPIC \
+FLAGS := ${COMMON_FLAGS} -arch sm_86 --compiler-options -Wall,-fPIC \
 					--compiler-bindir $(shell which ${CXX}) \
 					-I ${CUDA_PATH}/include -L ${CUDA_PATH}/lib \
 					--use_fast_math -maxrregcount=64

@@ -1,0 +1,26 @@
+mkdir -p build_r96_t512
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=96 -Xptxas -v -DCUBFF_NUM_THREADS=512 main.cc -o build_r96_t512/main.o
+main.cc: In lambda function:
+main.cc:468:22: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+  468 |           repl_count >= *stopping_selfrep_count) {
+      |           ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=96 -Xptxas -v -DCUBFF_NUM_THREADS=512 common.cc -o build_r96_t512/common.o
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=96 -Xptxas -v -DCUBFF_NUM_THREADS=512 bff_noheads.cu -o build_r96_t512/bff_noheads.o
+ptxas info    : 3061 bytes gmem
+ptxas info    : Compiling entry function '_Z12CheckSelfRepIN55_GLOBAL__N__75a9a0c0_14_bff_noheads_cu_9b7dddeb_17704773BffEEvPhmmPmb' for 'sm_86'
+ptxas info    : Function properties for _Z12CheckSelfRepIN55_GLOBAL__N__75a9a0c0_14_bff_noheads_cu_9b7dddeb_17704773BffEEvPhmmPmb
+    1888 bytes stack frame, 140 bytes spill stores, 560 bytes spill loads
+ptxas info    : Used 96 registers, 385 bytes cmem[0], 560 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z20MutateAndRunProgramsIN55_GLOBAL__N__75a9a0c0_14_bff_noheads_cu_9b7dddeb_17704773BffEEvPhPKjmjPymm' for 'sm_86'
+ptxas info    : Function properties for _Z20MutateAndRunProgramsIN55_GLOBAL__N__75a9a0c0_14_bff_noheads_cu_9b7dddeb_17704773BffEEvPhPKjmjPymm
+    432 bytes stack frame, 534 bytes spill stores, 620 bytes spill loads
+ptxas info    : Used 96 registers, 408 bytes cmem[0], 48 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z12InitProgramsIN55_GLOBAL__N__75a9a0c0_14_bff_noheads_cu_9b7dddeb_17704773BffEEvmmPhb' for 'sm_86'
+ptxas info    : Function properties for _Z12InitProgramsIN55_GLOBAL__N__75a9a0c0_14_bff_noheads_cu_9b7dddeb_17704773BffEEvmmPhb
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, 377 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z13RunOneProgramIN55_GLOBAL__N__75a9a0c0_14_bff_noheads_cu_9b7dddeb_17704773BffEEvPhmb' for 'sm_86'
+ptxas info    : Function properties for _Z13RunOneProgramIN55_GLOBAL__N__75a9a0c0_14_bff_noheads_cu_9b7dddeb_17704773BffEEvPhmb
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, 369 bytes cmem[0], 80 bytes cmem[2]
+nvcc build_r96_t512/main.o build_r96_t512/common.o build_r96_t512/bff_noheads.o -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=96 -Xptxas -v -DCUBFF_NUM_THREADS=512 -lbrotlienc -lbrotlicommon  -o bin/main_r96_t512

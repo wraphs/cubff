@@ -1,0 +1,13 @@
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Importer error status: The importer binary and its dependencies were not found.
+Unable to retrieve the importer version: skipping importation of the QDSTRM file.
+Generating '/tmp/nsys-report-a5a1.qdstrm'
+Generated:
+    ~/cubff-perf-2a/perf/results/nsys_r64_t256_split_v2.qdstrm
+Processing [0%                                                                 ]Processing [==7%                                                               ]Processing [=======15%                                                         ]Processing [=================31%                                               ]Processing [============================47%                                    ]Processing [=============================48%                                   ]Processing [=============================49%                                   ]Processing [==============================50%                                  ]Processing [===============================51%                                 ]Processing [===============================52%                                 ]Processing [===========================================================94%     ]Processing [===============================================================100%]
+Saved report file to "~/cubff-perf-2a/perf/results/nsys_r64_t256_split_v2.nsys-rep"

@@ -1,0 +1,68 @@
+make -f Makefile.perf MAXRREG=40 NUM_THREADS=128 SELFREP_SPLIT=1 GEN_UNROLL1=1 ONLY_LANG= TAG=recomendado
+make[1]: Entering directory '~/cubff-perf'
+mkdir -p build_recomendado
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 main.cc -o build_recomendado/main.o
+main.cc: In lambda function:
+main.cc:468:22: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+  468 |           repl_count >= *stopping_selfrep_count) {
+      |           ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 common.cc -o build_recomendado/common.o
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 bff8.cu -o build_recomendado/bff8.o
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 bff8_noheads.cu -o build_recomendado/bff8_noheads.o
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 bff.cu -o build_recomendado/bff.o
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 bff_noheads_4bit.cu -o build_recomendado/bff_noheads_4bit.o
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 bff_noheads.cu -o build_recomendado/bff_noheads.o
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 bff_perm.cu -o build_recomendado/bff_perm.o
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 bff_selfmove.cu -o build_recomendado/bff_selfmove.o
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 forthcopy.cu -o build_recomendado/forthcopy.o
+forth.inc.h: In lambda function:
+forth.inc.h:131:7: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  131 |       if (i == pc_pos) {
+      |       ^~~~~~~~~~~
+forth.inc.h: In static member function ‘static void _GLOBAL__N__d68aea15_12_forthcopy_cu_9b7dddeb_1776821::Forth::PrintProgramInternal(size_t, const uint8_t*, size_t, const size_t*, size_t, const uint8_t*, size_t)’:
+forth.inc.h:209:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  209 |     for (int i = 0; i < len; i++) {
+      |                 ~~^~~~~
+forth.inc.h:210:56: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘int’ [-Wsign-compare]
+  210 |       if (sep_id < num_separators && separators[sep_id] == i) {
+      |                                   ~~~~~~~~~~~~~~~~~~~~~^~~~
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 forth.cu -o build_recomendado/forth.o
+forth.inc.h: In lambda function:
+forth.inc.h:131:7: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  131 |       if (i == pc_pos) {
+      |       ^~~~~~~~~~~
+forth.inc.h: In static member function ‘static void _GLOBAL__N__f7df23b6_8_forth_cu_9b7dddeb_1776842::Forth::PrintProgramInternal(size_t, const uint8_t*, size_t, const size_t*, size_t, const uint8_t*, size_t)’:
+forth.inc.h:209:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  209 |     for (int i = 0; i < len; i++) {
+      |                 ~~^~~~~
+forth.inc.h:210:56: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘int’ [-Wsign-compare]
+  210 |       if (sep_id < num_separators && separators[sep_id] == i) {
+      |                                   ~~~~~~~~~~~~~~~~~~~~~^~~~
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 forthtrivial.cu -o build_recomendado/forthtrivial.o
+forth.inc.h: In lambda function:
+forth.inc.h:131:7: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  131 |       if (i == pc_pos) {
+      |       ^~~~~~~~~~~
+forth.inc.h: In static member function ‘static void _GLOBAL__N__58f10bc5_15_forthtrivial_cu_9b7dddeb_1776865::Forth::PrintProgramInternal(size_t, const uint8_t*, size_t, const size_t*, size_t, const uint8_t*, size_t)’:
+forth.inc.h:209:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  209 |     for (int i = 0; i < len; i++) {
+      |                 ~~^~~~~
+forth.inc.h:210:56: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘int’ [-Wsign-compare]
+  210 |       if (sep_id < num_separators && separators[sep_id] == i) {
+      |                                   ~~~~~~~~~~~~~~~~~~~~~^~~~
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 forthtrivial_reset.cu -o build_recomendado/forthtrivial_reset.o
+forth.inc.h: In lambda function:
+forth.inc.h:131:7: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  131 |       if (i == pc_pos) {
+      |       ^~~~~~~~~~~
+forth.inc.h: In static member function ‘static void _GLOBAL__N__8f000d36_21_forthtrivial_reset_cu_49133a91::Forth::PrintProgramInternal(size_t, const uint8_t*, size_t, const size_t*, size_t, const uint8_t*, size_t)’:
+forth.inc.h:209:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  209 |     for (int i = 0; i < len; i++) {
+      |                 ~~^~~~~
+forth.inc.h:210:56: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘int’ [-Wsign-compare]
+  210 |       if (sep_id < num_separators && separators[sep_id] == i) {
+      |                                   ~~~~~~~~~~~~~~~~~~~~~^~~~
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 rsubleq4.cu -o build_recomendado/rsubleq4.o
+nvcc -c -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 subleq.cu -o build_recomendado/subleq.o
+nvcc build_recomendado/main.o build_recomendado/common.o build_recomendado/bff8.o build_recomendado/bff8_noheads.o build_recomendado/bff.o build_recomendado/bff_noheads_4bit.o build_recomendado/bff_noheads.o build_recomendado/bff_perm.o build_recomendado/bff_selfmove.o build_recomendado/forthcopy.o build_recomendado/forth.o build_recomendado/forthtrivial.o build_recomendado/forthtrivial_reset.o build_recomendado/rsubleq4.o build_recomendado/subleq.o -g -std=c++17 -O3  -arch sm_86 --compiler-options -Wall,-fPIC --compiler-bindir /usr/bin/g++-12 -I /usr/include -L /usr/lib --use_fast_math -maxrregcount=40  -DCUBFF_NUM_THREADS=128 -DCUBFF_SELFREP_SPLIT=1 -DCUBFF_GEN_UNROLL1=1 -DCUBFF_MAIN_UNROLL1=0 -lbrotlienc -lbrotlicommon  -o bin/main_recomendado
+make[1]: Leaving directory '~/cubff-perf'

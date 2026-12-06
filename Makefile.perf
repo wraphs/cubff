@@ -1,0 +1,71 @@
+# Makefile.perf - variante do Makefile original (Luiz) para a bancada de desempenho.
+# O Makefile original NAO e alterado; este arquivo vive so na branch `perf`.
+#
+# Diferencas em relacao ao Makefile do Luiz:
+#   MAXRREG      valor de -maxrregcount (padrao 64, igual ao Luiz; vazio = sem a flag)
+#   NUM_THREADS  threads por bloco (padrao 256, igual ao Luiz) via -DCUBFF_NUM_THREADS
+#   PTXAS_V=1    acrescenta -Xptxas -v para ver registradores e spills na compilacao
+#   TAG          nomeia build_$(TAG)/ e bin/main_$(TAG) para varias configuracoes coexistirem
+#   ONLY_LANG    compila so uma linguagem (padrao bff_noheads) para acelerar a varredura;
+#                ONLY_LANG= (vazio) compila todas, como o original
+#
+# Uso: make -f Makefile.perf MAXRREG=96 NUM_THREADS=128
+#      make -f Makefile.perf MAXRREG= NUM_THREADS=256 TAG=rnone_t256
+
+# CXX e variavel embutida do make (vale "g++"), entao "?=" nao a substitui; usamos HOSTCXX.
+# CUDA 12.0 recusa o g++ 13 padrao da Ubuntu 24.04, por isso g++-12.
+HOSTCXX ?= g++-12
+MAXRREG ?= 64
+NUM_THREADS ?= 256
+PTXAS_V ?= 0
+ONLY_LANG ?= bff_noheads
+#   SELFREP_SPLIT=1  Fase 2a: CheckSelfRep em dois kernels (geracao + pontuacao); 0 = original
+SELFREP_SPLIT ?= 0
+#   GEN_UNROLL1=1    variante do CheckSelfRepGen com #pragma unroll 1 no laco das geracoes
+GEN_UNROLL1 ?= 0
+#   MAIN_UNROLL1=1   variante do MutateAndRunPrograms com #pragma unroll 1 nos lacos de copia/mutacao
+MAIN_UNROLL1 ?= 0
+TAG ?= r$(if $(MAXRREG),$(MAXRREG),none)_t$(NUM_THREADS)$(if $(filter 1,$(SELFREP_SPLIT)),_split,)$(if $(filter 1,$(GEN_UNROLL1)),_u1,)$(if $(filter 1,$(MAIN_UNROLL1)),_m1,)
+
+COMMON_FLAGS := -g -std=c++17 -O3 $(shell pkg-config --cflags libbrotlienc libbrotlicommon)
+LINK_FLAGS := $(shell pkg-config --libs libbrotlienc libbrotlicommon)
+CUDA_PATH := $(shell which nvcc | xargs realpath | xargs dirname | xargs dirname)
+
+REGFLAG := $(if $(MAXRREG),-maxrregcount=$(MAXRREG),)
+VFLAG := $(if $(filter 1,$(PTXAS_V)),-Xptxas -v,)
+
+FLAGS := $(COMMON_FLAGS) -arch sm_86 --compiler-options -Wall,-fPIC \
+         --compiler-bindir $(shell which $(HOSTCXX)) \
+         -I $(CUDA_PATH)/include -L $(CUDA_PATH)/lib \
+         --use_fast_math $(REGFLAG) $(VFLAG) -DCUBFF_NUM_THREADS=$(NUM_THREADS) \
+         -DCUBFF_SELFREP_SPLIT=$(SELFREP_SPLIT) -DCUBFF_GEN_UNROLL1=$(GEN_UNROLL1) \
+         -DCUBFF_MAIN_UNROLL1=$(MAIN_UNROLL1)
+
+BUILD := build_$(TAG)
+BIN := bin/main_$(TAG)
+LANGS := $(if $(ONLY_LANG),$(BUILD)/$(ONLY_LANG).o,$(patsubst %.cu,$(BUILD)/%.o,$(wildcard *.cu)))
+
+.PHONY: all clean
+all: $(BIN)
+
+$(BUILD):
+	mkdir -p $(BUILD)
+
+$(BIN): $(BUILD)/main.o $(BUILD)/common.o $(LANGS) | $(BUILD)
+	nvcc $^ $(FLAGS) $(LINK_FLAGS) -o $@
+
+$(BUILD)/%.o: %.cc common.h common_language.h | $(BUILD)
+	nvcc -c $(FLAGS) $< -o $@
+
+$(BUILD)/%.o: %.cu common.h common_language.h forth.inc.h bff.inc.h | $(BUILD)
+	nvcc -c $(FLAGS) $< -o $@
+
+clean:
+	rm -rf build_* bin/main_*
+
+# Configuracao vencedora da bancada (30/09/2026, ver perf/REGISTRO.md): teto de 40 registradores,
+# 128 threads por bloco, CheckSelfRep em dois kernels e laco das geracoes sem desenrolar.
+# Resultado bit a bit identico ao original; ~45% menos tempo com --eval_selfrep a cada 64 epocas.
+.PHONY: recomendado
+recomendado:
+	$(MAKE) -f Makefile.perf MAXRREG=40 NUM_THREADS=128 SELFREP_SPLIT=1 GEN_UNROLL1=1 ONLY_LANG= TAG=recomendado

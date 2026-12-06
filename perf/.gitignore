@@ -1,0 +1,3 @@
+ckpt/
+results/raw/*.out
+*.qdstrm

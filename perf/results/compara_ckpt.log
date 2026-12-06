@@ -1,0 +1,18 @@
+original pre rc=0 96s 5 ckpts
+original post rc=0 94s 4 ckpts
+luiz pre rc=0 48s 5 ckpts
+luiz post rc=0 48s 4 ckpts
+pedro pre rc=0 27s 5 ckpts
+pedro post rc=0 26s 4 ckpts
+--- md5 por arquivo (sopa + metadados):
+pre 0000000000.dat a6ef915c a6ef915c a6ef915c 
+pre 0000000256.dat 757b8090 757b8090 757b8090 
+pre 0000000512.dat 621c50ed 621c50ed 621c50ed 
+pre 0000000768.dat 4f62d8e8 4f62d8e8 4f62d8e8 
+pre 0000001024.dat c510fa0c c510fa0c c510fa0c 
+pre log.csv 0d51dd60 0d51dd60 0d51dd60 
+post 0000002304.dat 0d70fd6e 0d70fd6e 0d70fd6e 
+post 0000002560.dat 276550d8 276550d8 276550d8 
+post 0000002816.dat 714cf9f9 714cf9f9 714cf9f9 
+post 0000003072.dat 136732ff 136732ff 136732ff 
+post log.csv 48537047 48537047 48537047 
